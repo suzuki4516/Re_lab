@@ -59,6 +59,7 @@ body {
     justify-content: center;
     background: url('Re._1.png') center center / cover no-repeat;
     overflow: hidden;
+    animation: heroLogoFloat 6s ease-in-out infinite;
 }
 
 .hero::before {
@@ -75,6 +76,15 @@ body {
 @keyframes heroShine {
     0%, 100% { opacity: 0.3; }
     50% { opacity: 0.6; }
+}
+
+@keyframes heroLogoFloat {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    50% {
+        transform: scale(1.05) translateY(-10px);
+    }
 }
 
 .hero-overlay {
