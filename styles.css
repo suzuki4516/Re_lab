@@ -1,0 +1,924 @@
+/* ========================================
+   グローバルスタイル
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* カラーパレット - シックかつゴージャス */
+    --color-primary: #1a1a1a;
+    --color-secondary: #2d2d2d;
+    --color-accent: #d4af37;
+    --color-accent-light: #f0d885;
+    --color-text: #333333;
+    --color-text-light: #666666;
+    --color-white: #ffffff;
+    --color-bg-light: #f8f8f8;
+    --color-border: #e0e0e0;
+
+    /* フォント */
+    --font-primary: 'Noto Sans JP', sans-serif;
+    --font-accent: 'Playfair Display', serif;
+
+    /* スペーシング */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    line-height: 1.8;
+    font-weight: 400;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ========================================
+   ヒーローセクション
+   ======================================== */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url('Re._1.png') center center / cover no-repeat;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    z-index: 1;
+}
+
+@keyframes heroShine {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    padding: 2rem;
+}
+
+.logo-container {
+    margin-bottom: 3rem;
+    animation: fadeInDown 1s ease-out;
+    display: none;
+}
+
+.hero-logo {
+    max-width: 400px;
+    width: 80%;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.3));
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+    animation: fadeInUp 1s ease-out 0.3s both;
+    line-height: 1.4;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    margin-bottom: 0;
+    color: #d4af37;
+    animation: fadeInUp 1s ease-out 0.6s both;
+    line-height: 1.6;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, var(--color-accent) 0%, #b8941f 100%);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    animation: fadeInUp 1s ease-out 0.9s both;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-accent-light);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    animation: fadeIn 1s ease-out 1.2s both;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(180deg, var(--color-accent) 0%, transparent 100%);
+    margin: 1rem auto 0;
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.5; }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========================================
+   共通セクションスタイル
+   ======================================== */
+
+section {
+    padding: var(--spacing-xl) 0;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+}
+
+.section-title.centered {
+    text-align: center;
+}
+
+.section-title.white {
+    color: var(--color-white);
+}
+
+.decorative-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    margin: 0 auto 4rem;
+}
+
+.decorative-line.white {
+    background: linear-gradient(90deg, transparent, var(--color-white), transparent);
+}
+
+/* ========================================
+   サービス紹介セクション
+   ======================================== */
+
+.intro {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.intro .container {
+    position: relative;
+    z-index: 1;
+}
+
+.intro-text {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.lead-text {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 500;
+    color: var(--color-accent);
+    margin: 2rem 0;
+    letter-spacing: 0.05em;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--color-text-light);
+}
+
+/* ========================================
+   強みセクション
+   ======================================== */
+
+.strengths {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.strengths::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.strengths .container {
+    position: relative;
+    z-index: 1;
+}
+
+.strength-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.strength-card {
+    background: var(--color-white);
+    padding: 3rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+    border-top: 3px solid var(--color-accent);
+}
+
+.strength-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+}
+
+.strength-icon {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    font-family: var(--font-accent);
+    margin-bottom: 1.5rem;
+    opacity: 0.3;
+}
+
+.strength-card h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+}
+
+.strength-card p {
+    line-height: 1.9;
+    color: var(--color-text-light);
+}
+
+/* ========================================
+   なぜXなのかセクション
+   ======================================== */
+
+.why-x {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.why-x::before {
+    content: 'X';
+    position: absolute;
+    font-size: 40rem;
+    font-weight: 900;
+    color: rgba(212, 175, 55, 0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-accent);
+}
+
+.why-x .section-title {
+    color: var(--color-white);
+}
+
+.why-x .decorative-line {
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 4rem;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 1;
+}
+
+.why-card {
+    text-align: center;
+    padding: 2rem;
+}
+
+.why-icon {
+    color: var(--color-accent);
+    margin-bottom: 2rem;
+}
+
+.why-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--color-accent-light);
+}
+
+.why-card p {
+    line-height: 2;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========================================
+   継続的運用セクション
+   ======================================== */
+
+.benefits {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.benefits::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.benefits .container {
+    position: relative;
+    z-index: 1;
+}
+
+.benefits-list {
+    max-width: 900px;
+    margin: 3rem auto 0;
+}
+
+.benefit-item {
+    background: var(--color-bg-light);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--color-accent);
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.benefit-number {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: 1rem;
+    font-family: var(--font-accent);
+}
+
+.benefit-item h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+}
+
+.benefit-item p {
+    line-height: 2;
+    color: var(--color-text-light);
+}
+
+/* ========================================
+   勤務意欲向上セクション
+   ======================================== */
+
+.motivation {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+}
+
+.motivation .section-title {
+    color: var(--color-white);
+}
+
+.motivation .decorative-line {
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+}
+
+.motivation-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 3rem auto 0;
+}
+
+.motivation-content h3 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    color: var(--color-accent-light);
+}
+
+.motivation-content p {
+    line-height: 2;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========================================
+   料金表セクション
+   ======================================== */
+
+.pricing {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.pricing::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.pricing .container {
+    position: relative;
+    z-index: 1;
+}
+
+.pricing-table {
+    max-width: 900px;
+    margin: 3rem auto;
+    overflow-x: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.pricing-table table {
+    width: 100%;
+    background: var(--color-white);
+    border-collapse: collapse;
+}
+
+.pricing-table thead {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: var(--color-white);
+}
+
+.pricing-table th {
+    padding: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+}
+
+.pricing-table td {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pricing-table .price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.pricing-table .highlight {
+    background: rgba(212, 175, 55, 0.05);
+    border-left: 4px solid var(--color-accent);
+}
+
+.pricing-notes {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.pricing-notes p {
+    color: var(--color-text-light);
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   キャストの違いセクション
+   ======================================== */
+
+.cast-comparison {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.cast-comparison::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.cast-comparison .container {
+    position: relative;
+    z-index: 1;
+}
+
+.comparison-image-container {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    text-align: center;
+}
+
+.comparison-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.comparison-image:hover {
+    transform: scale(1.02);
+}
+
+/* ========================================
+   実績セクション
+   ======================================== */
+
+.results {
+    background: url('背景.jpg') center center / cover no-repeat;
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.results::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 0;
+}
+
+.results .container {
+    position: relative;
+    z-index: 1;
+}
+
+.results-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 2rem auto 4rem;
+}
+
+.results-intro p {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--color-text-light);
+    margin: 1rem 0;
+}
+
+.results-intro strong {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.disclaimer {
+    font-size: 0.9rem !important;
+    color: var(--color-text-light) !important;
+}
+
+.results-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+}
+
+.result-image-container {
+    text-align: center;
+}
+
+.result-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.result-image:hover {
+    transform: scale(1.02);
+}
+
+/* ========================================
+   お問い合わせセクション
+   ======================================== */
+
+.contact {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+}
+
+.contact-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 3rem auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-text {
+    font-size: 1.2rem;
+    line-height: 2;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 1.3rem 3.5rem;
+    background: linear-gradient(135deg, var(--color-accent) 0%, #b8941f 100%);
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.contact-button:hover::before {
+    left: 100%;
+}
+
+.contact-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+}
+
+/* ========================================
+   フッター
+   ======================================== */
+
+.footer {
+    background: #0d0d0d;
+    color: var(--color-white);
+    padding: 3rem 0 1.5rem;
+}
+
+.footer-content {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.footer-logo-img {
+    max-width: 200px;
+    height: auto;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.footer-tagline {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.1em;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================
+   レスポンシブデザイン
+   ======================================== */
+
+@media (max-width: 768px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .strength-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 4rem 1rem;
+    }
+
+    .hero-logo {
+        max-width: 280px;
+    }
+
+    section {
+        padding: 4rem 0;
+    }
+
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .pricing-table {
+        font-size: 0.9rem;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+        padding: 1rem 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .cta-button,
+    .contact-button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .strength-card,
+    .benefit-item {
+        padding: 2rem 1.5rem;
+    }
+
+    .results-images {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .comparison-image-container {
+        padding: 0 1rem;
+    }
+}
